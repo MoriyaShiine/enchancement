@@ -9,7 +9,7 @@ ext.configureRuns = { runs ->
 		}.getFile()
 	}
 	runs.configureEach { config ->
-		config.generateRunConfig = config.preferGradleTask = true
+		config.generateRunConfig = true
 		config.systemProperties.put("mixin.debug.export", "true")
 		config.jvmArguments.add(mixinsJar.map { "-javaagent:${it.absolutePath}" })
 	}
