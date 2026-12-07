@@ -137,7 +137,7 @@ public class SlamComponent implements CommonTickingComponent {
 	public float getJumpBoostStrength() {
 		if (ticksLeftToJump > 0) {
 			float extraStrength = strength;
-			if (EnchancementEntityComponents.AIR_MOBILITY.get(obj).hasResetBypass()) {
+			if (EnchancementEntityComponents.BOUNCE.get(obj).shouldBounce()) {
 				extraStrength = 0;
 			}
 			float boost = CappedMultiplyDeltaMovementEvent.getJumpStrength(obj, (1 + extraStrength + (slamStorageTicks / 20F)) / obj.getJumpPower());

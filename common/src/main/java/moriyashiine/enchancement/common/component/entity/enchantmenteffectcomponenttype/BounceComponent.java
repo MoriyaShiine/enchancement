@@ -12,7 +12,7 @@ public class BounceComponent implements AutoSyncedComponent, CommonTickingCompon
 	private final LivingEntity obj;
 	private boolean invertedBounce = false;
 	private double nextBounceStrength = 0;
-	private int damageTicks = 0;
+	private int bounceTicks = 0, damageTicks = 0;
 
 	public BounceComponent(LivingEntity obj) {
 		this.obj = obj;
@@ -22,6 +22,7 @@ public class BounceComponent implements AutoSyncedComponent, CommonTickingCompon
 	public void readData(ValueInput input) {
 		invertedBounce = input.getBooleanOr("InvertedBounce", false);
 		nextBounceStrength = input.getDoubleOr("NextBounceStrength", 0);
+		bounceTicks = input.getIntOr("BounceTicks", 0);
 		damageTicks = input.getIntOr("DamageTicks", 0);
 	}
 
@@ -29,6 +30,7 @@ public class BounceComponent implements AutoSyncedComponent, CommonTickingCompon
 	public void writeData(ValueOutput output) {
 		output.putBoolean("InvertedBounce", invertedBounce);
 		output.putDouble("NextBounceStrength", nextBounceStrength);
+		output.putInt("BounceTicks", bounceTicks);
 		output.putInt("DamageTicks", damageTicks);
 	}
 
@@ -39,6 +41,9 @@ public class BounceComponent implements AutoSyncedComponent, CommonTickingCompon
 				obj.setDeltaMovement(obj.getDeltaMovement().x(), nextBounceStrength, obj.getDeltaMovement().z());
 			}
 			nextBounceStrength = 0;
+		}
+		if (bounceTicks > 0) {
+			bounceTicks--;
 		}
 		if (damageTicks > 0) {
 			damageTicks--;
@@ -56,12 +61,17 @@ public class BounceComponent implements AutoSyncedComponent, CommonTickingCompon
 		this.invertedBounce = invertedBounce;
 	}
 
+	public boolean shouldBounce() {
+		return bounceTicks > 0;
+	}
+
 	public boolean wasHurtRecently() {
 		return damageTicks > 0;
 	}
 
 	public void bounce(double bounceStrength) {
 		nextBounceStrength = bounceStrength;
+		bounceTicks = 3;
 		EnchancementEntityComponents.AIR_MOBILITY.get(obj).enableResetBypass();
 	}
 }
