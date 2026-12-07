@@ -29,7 +29,7 @@ public class BounceComponent implements AutoSyncedComponent, CommonTickingCompon
 	public void writeData(ValueOutput output) {
 		output.putBoolean("InvertedBounce", invertedBounce);
 		output.putDouble("NextBounceStrength", nextBounceStrength);
-		output.putInt("DamageTicks", 0);
+		output.putInt("DamageTicks", damageTicks);
 	}
 
 	@Override
