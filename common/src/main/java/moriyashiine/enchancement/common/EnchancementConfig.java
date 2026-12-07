@@ -135,6 +135,6 @@ public class EnchancementConfig extends MidnightConfig {
 
 	static {
 		// need to do this before mod init since I mixin into certain things before then
-		MidnightConfig.init(Enchancement.MOD_ID, EnchancementConfig.class);
+		MidnightConfig.register(Enchancement.MOD_ID, EnchancementConfig.class);
 	}
 }
