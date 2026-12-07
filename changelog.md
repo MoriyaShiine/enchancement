@@ -1,4 +1,9 @@
 ------------------------------------------------------
+Version 26.3-r5
+------------------------------------------------------
+- fix slide and bouncy infinite height bug (fixes https://github.com/MoriyaShiine/enchancement/issues/324)
+
+------------------------------------------------------
 Version 26.3-r4
 ------------------------------------------------------
 - fix slamming not negating fall damage (fixes https://github.com/MoriyaShiine/enchancement/issues/323)
