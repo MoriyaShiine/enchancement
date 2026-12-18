@@ -1,4 +1,9 @@
 ------------------------------------------------------
+Version 26.3-r6
+------------------------------------------------------
+- add Arabic translation (merges https://github.com/MoriyaShiine/enchancement/pull/329)
+
+------------------------------------------------------
 Version 26.3-r5
 ------------------------------------------------------
 - fix slide and bouncy infinite height bug (fixes https://github.com/MoriyaShiine/enchancement/issues/324)
