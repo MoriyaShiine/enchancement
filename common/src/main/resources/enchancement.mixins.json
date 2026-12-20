@@ -57,6 +57,7 @@
 	"config.rebalanceeffects.PotionsMixin",
 	"config.rebalanceeffects.WitherSkullMixin",
 	"config.rebalanceenchantments.AbstractNautilusMixin",
+	"config.rebalanceenchantments.BlockMixin",
 	"config.rebalanceenchantments.EnchantmentHelperMixin",
 	"config.rebalanceenchantments.EntityMixin",
 	"config.rebalanceenchantments.ExplodeEffectMixin",

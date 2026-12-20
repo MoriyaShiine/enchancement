@@ -13,7 +13,7 @@ public class TranslatableContentsMixin {
 		return switch (key) {
 			case "advancements.adventure.two_birds_one_arrow.description" -> !EnchancementConfig.disallowedEnchantments.contains("enchancement:brimstone") ? key + ".redirect" : key;
 			case "advancements.adventure.overoverkill.description" -> EnchancementConfig.rebalanceEquipment ? key + ".redirect" : key;
-			case "enchantment.minecraft.channeling.desc", "enchantment.minecraft.fire_aspect", "enchantment.minecraft.luck_of_the_sea.desc", "enchantment.minecraft.wind_burst.desc" -> EnchancementConfig.rebalanceEnchantments ? key + ".redirect" : key;
+			case "enchantment.minecraft.channeling.desc", "enchantment.minecraft.fire_aspect", "enchantment.minecraft.luck_of_the_sea.desc", "enchantment.minecraft.silk_touch.desc", "enchantment.minecraft.wind_burst.desc" -> EnchancementConfig.rebalanceEnchantments ? key + ".redirect" : key;
 			default -> key;
 		};
 	}
