@@ -25,7 +25,7 @@ public class BlockMixin {
 			Holder<Enchantment> silkTouch = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH);
 			if (EnchantmentHelper.getItemEnchantmentLevel(silkTouch, stack) > 0) {
 				ItemStack copy = stack.copy();
-				EnchantmentHelper.updateEnchantments(copy, mutable -> mutable.set(silkTouch, 0));
+				EnchantmentHelper.updateEnchantments(copy, enchantments -> enchantments.set(silkTouch, 0));
 				return copy;
 			}
 		}
