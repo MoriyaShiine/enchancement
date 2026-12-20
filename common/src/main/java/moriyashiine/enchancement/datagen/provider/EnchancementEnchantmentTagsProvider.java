@@ -47,7 +47,7 @@ public class EnchancementEnchantmentTagsProvider extends FabricTagsProvider<Ench
 				.add(Enchantments.EFFICIENCY)
 				.add(Enchantments.RIPTIDE);
 		builder(EnchancementEnchantmentTags.FREEZES_ENTITIES)
-				.add(EnchancementEnchantments.FROSTBITE);
+				.add(EnchancementEnchantments.FRIGID);
 		builder(EnchancementEnchantmentTags.SADDLE_ENCHANTMENTS)
 				.add(EnchancementEnchantments.BOUNCY)
 				.add(EnchancementEnchantments.BUOY)
@@ -88,7 +88,7 @@ public class EnchancementEnchantmentTagsProvider extends FabricTagsProvider<Ench
 		builder(EnchancementEnchantmentTags.BRIMSTONE_EXCLUSIVE_SET)
 				.addTag(EnchancementEnchantmentTags.UNIQUE_CROSSBOW_PROJECTILE_EXCLUSIVE_SET)
 				.add(Enchantments.PIERCING);
-		builder(EnchancementEnchantmentTags.FROSTBITE_EXCLUSIVE_SET)
+		builder(EnchancementEnchantmentTags.FRIGID_EXCLUSIVE_SET)
 				.add(Enchantments.FIRE_ASPECT);
 		builder(EnchancementEnchantmentTags.MACE_EXCLUSIVE_SET)
 				.add(EnchancementEnchantments.METEOR)
@@ -116,7 +116,7 @@ public class EnchancementEnchantmentTagsProvider extends FabricTagsProvider<Ench
 		addLibrarianTrades(EnchantmentTags.TRADES_SAVANNA_COMMON,
 				EnchancementEnchantments.BRIMSTONE, EnchancementEnchantments.STICKY, EnchancementEnchantments.VEIL);
 		addLibrarianTrades(EnchantmentTags.TRADES_SNOW_COMMON,
-				EnchancementEnchantments.FROSTBITE, Enchantments.SILK_TOUCH, EnchancementEnchantments.SLIDE);
+				EnchancementEnchantments.FRIGID, Enchantments.SILK_TOUCH, EnchancementEnchantments.SLIDE);
 		addLibrarianTrades(EnchantmentTags.TRADES_SWAMP_COMMON,
 				EnchancementEnchantments.AMPHIBIOUS, EnchancementEnchantments.BUOY, Enchantments.LUCK_OF_THE_SEA);
 		addLibrarianTrades(EnchantmentTags.TRADES_TAIGA_COMMON,

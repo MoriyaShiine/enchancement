@@ -82,7 +82,7 @@ public class EnchancementEnchantments {
 	public static final ResourceKey<Enchantment> STICKY = createKey("sticky");
 	// sword
 	public static final ResourceKey<Enchantment> BERSERK = createKey("berserk");
-	public static final ResourceKey<Enchantment> FROSTBITE = createKey("frostbite");
+	public static final ResourceKey<Enchantment> FRIGID = createKey("frigid");
 	// bow
 	public static final ResourceKey<Enchantment> CHAOS = createKey("chaos");
 	public static final ResourceKey<Enchantment> DELAY = createKey("delay");
@@ -439,12 +439,12 @@ public class EnchancementEnchantments {
 								new AddValue(LevelBasedValue.constant(0)),
 								new AddValue(LevelBasedValue.constant(0)))
 				)));
-		registry.register(FROSTBITE, create(FROSTBITE.identifier(),
+		registry.register(FRIGID, create(FRIGID.identifier(),
 				items.getOrThrow(ItemTags.MELEE_WEAPON_ENCHANTABLE),
 				2,
 				EquipmentSlotGroup.MAINHAND,
 				builder -> {
-					builder.exclusiveWith(enchantments.getOrThrow(EnchancementEnchantmentTags.FROSTBITE_EXCLUSIVE_SET));
+					builder.exclusiveWith(enchantments.getOrThrow(EnchancementEnchantmentTags.FRIGID_EXCLUSIVE_SET));
 					builder.withEffect(
 							EnchantmentEffectComponents.POST_ATTACK,
 							EnchantmentTarget.ATTACKER,

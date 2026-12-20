@@ -1,7 +1,7 @@
 {
   "anvil_cost": 2,
   "description": {
-	"translate": "enchantment.enchancement.frostbite"
+	"translate": "enchantment.enchancement.frigid"
   },
   "effects": {
 	"minecraft:post_attack": [
@@ -25,7 +25,7 @@
 	  }
 	]
   },
-  "exclusive_set": "#enchancement:exclusive_set/frostbite",
+  "exclusive_set": "#enchancement:exclusive_set/frigid",
   "max_cost": {
 	"base": 40,
 	"per_level_above_first": 10
