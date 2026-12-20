@@ -6,7 +6,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.mixin.client.rendering.HudAccessor;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
@@ -22,7 +21,7 @@ public class ChiseledBookshelfPeekingHudElement implements HudElement {
 
 	@SuppressWarnings("ConstantValue")
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		if (EnchancementConfig.chiseledBookshelfPeeking) {
 			Minecraft client = Minecraft.getInstance();
 			if (((HudAccessor) client.gui.hud).fabric$callGetCameraPlayer() != null) {
@@ -37,7 +36,7 @@ public class ChiseledBookshelfPeekingHudElement implements HudElement {
 						ItemStack stack = stacks.get(slot);
 						if (!stack.isEmpty()) {
 							graphics.setTooltipForNextFrame(client.font, stack, width, height);
-							graphics.extractDeferredElements(0, 0, 0);
+							graphics.extractDeferredElements();
 						}
 					}
 				});

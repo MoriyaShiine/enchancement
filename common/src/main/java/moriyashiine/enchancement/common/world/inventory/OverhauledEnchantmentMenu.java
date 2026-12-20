@@ -80,7 +80,7 @@ public class OverhauledEnchantmentMenu extends AbstractContainerMenu {
 		if (inventory.player instanceof ServerPlayer player) {
 			collectBookshelves(player);
 		}
-		addSlot(new Slot(enchantSlots, 0, 15, 31) {
+		addSlot(new Slot(enchantSlots, 0, 15, 31, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack itemStack) {
 				if (isEnchantable(itemStack)) {
@@ -104,13 +104,13 @@ public class OverhauledEnchantmentMenu extends AbstractContainerMenu {
 				inventory.placeItemBackInInventory(getSlot(2).getItem().copyAndClear(), Prediction.SERVER_ONLY);
 			}
 		});
-		addSlot(new Slot(enchantSlots, 1, 35, 31) {
+		addSlot(new Slot(enchantSlots, 1, 35, 31, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack itemStack) {
 				return itemStack.is(Items.LAPIS_LAZULI);
 			}
 		});
-		addSlot(new Slot(enchantSlots, 2, 25, 51) {
+		addSlot(new Slot(enchantSlots, 2, 25, 51, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack itemStack) {
 				return getEnchantingMaterial(slots.getFirst().getItem()).test(itemStack);
@@ -300,7 +300,7 @@ public class OverhauledEnchantmentMenu extends AbstractContainerMenu {
 					}
 				}
 			}
-			bookshelfCount = Mth.clamp(Mth.floor(power), 0, 15);
+			bookshelfCount = Math.clamp(Mth.floor(power), 0, 15);
 			if (EnchancementConfig.overhaulEnchanting == OverhaulMode.CHISELED && player.hasInfiniteMaterials()) {
 				Registry<Enchantment> enchantments = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
 				enchantments.forEach(enchantment -> chiseledEnchantments.add(enchantments.wrapAsHolder(enchantment)));

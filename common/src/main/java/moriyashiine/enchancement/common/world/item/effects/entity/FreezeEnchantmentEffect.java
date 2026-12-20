@@ -28,7 +28,7 @@ public record FreezeEnchantmentEffect(LevelBasedValue duration) implements Encha
 	}
 
 	public static void setFreezeTicks(Entity entity, int freezeTicks) {
-		if (entity.isAlive() && !entity.is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)) {
+		if (entity.isAlive() && !entity.is(EntityTypeTags.IMMUNE_TO_FREEZING)) {
 			EnchancementEntityComponents.FROZEN.maybeGet(entity).ifPresent(frozen -> {
 				if (frozen.getFreezeTicks() < freezeTicks) {
 					frozen.setFreezeTicks(freezeTicks);

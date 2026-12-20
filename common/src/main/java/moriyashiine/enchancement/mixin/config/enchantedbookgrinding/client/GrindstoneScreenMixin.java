@@ -2,10 +2,10 @@ package moriyashiine.enchancement.mixin.config.enchantedbookgrinding.client;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import moriyashiine.enchancement.common.Enchancement;
 import moriyashiine.enchancement.common.EnchancementConfig;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.GrindstoneScreen;
 import net.minecraft.network.chat.Component;
@@ -25,11 +25,11 @@ public abstract class GrindstoneScreenMixin extends AbstractContainerScreen<Grin
 		super(menu, inventory, title);
 	}
 
-	@WrapOperation(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"))
-	private void enchancement$enchantedBookGrinding(GuiGraphicsExtractor instance, RenderPipeline renderPipeline, Identifier texture, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight, Operation<Void> original) {
-		original.call(instance, renderPipeline, texture, x, y, u, v, width, height, textureWidth, textureHeight);
+	@WrapOperation(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"))
+	private void enchancement$enchantedBookGrinding(GuiGraphicsExtractor instance, GuiPipeline guiPipeline, Identifier texture, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight, Operation<Void> original) {
+		original.call(instance, guiPipeline, texture, x, y, u, v, width, height, textureWidth, textureHeight);
 		if (EnchancementConfig.enchantedBookGrinding && menu.getSlot(0).getItem().isEnchanted()) {
-			instance.blitSprite(renderPipeline, BOOK_OUTLINE, x + 49, y + 40, 16, 16);
+			instance.blitSprite(guiPipeline, BOOK_OUTLINE, x + 49, y + 40, 16, 16);
 		}
 	}
 }

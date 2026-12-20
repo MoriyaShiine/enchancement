@@ -4,8 +4,9 @@ import com.mojang.blaze3d.platform.NativeImage;
 import moriyashiine.enchancement.common.Enchancement;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureContents;
+import net.minecraft.client.renderer.texture.TextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
@@ -17,20 +18,18 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * @author UpcraftLP (<a href="https://github.com/UpcraftLP">https://github.com/UpcraftLP</a>)
+ * @author Originally UpcraftLP (<a href="https://github.com/UpcraftLP">https://github.com/UpcraftLP</a>), adapted since creation by MoriyaShiine
  */
 public class FrozenReloadListener implements ResourceManagerReloadListener {
 	public static final FrozenReloadListener INSTANCE = new FrozenReloadListener();
 	public static final Identifier ID = Enchancement.id("frozen");
 
-	private static final Identifier PACKED_ICE_TEXTURE = Identifier.parse("textures/block/packed_ice.png");
-	private static final boolean DEBUG_TEXTURES = Boolean.getBoolean(Enchancement.MOD_ID + ".debug_frozen_textures");
-
-	private final Map<Identifier, Identifier> TEXTURE_CACHE = new HashMap<>();
+	private static final Map<Identifier, Identifier> TEXTURE_CACHE = new HashMap<>();
 
 	@Override
 	public void onResourceManagerReload(ResourceManager manager) {
 		// make sure resourcepack changes affect frozen entities
+		TEXTURE_CACHE.keySet().forEach(id -> Minecraft.getInstance().getTextureManager().release(id));
 		TEXTURE_CACHE.clear();
 	}
 
@@ -39,7 +38,9 @@ public class FrozenReloadListener implements ResourceManagerReloadListener {
 		return TEXTURE_CACHE.computeIfAbsent(original, id -> {
 			ResourceManager resourceManager = Minecraft.getInstance().getResourceManager();
 			try (NativeImage tex = loadNative(resourceManager, id)) {
-				return generateTexture(resourceManager, tex.getWidth(), tex.getHeight());
+				Identifier textureID = Enchancement.id(String.format("textures/generated/frozen_%sx%s", tex.getWidth(), tex.getHeight()));
+				Minecraft.getInstance().getTextureManager().registerProvider(textureID, new IceTextureProvider(tex.getWidth(), tex.getHeight()));
+				return textureID;
 			} catch (IOException exception) {
 				Enchancement.LOGGER.warn("Unable to generate frozen texture for {}", original, exception);
 				return original;
@@ -48,20 +49,32 @@ public class FrozenReloadListener implements ResourceManagerReloadListener {
 	}
 
 	/**
-	 * create a new texture of width x height by repeating the source texture in a grid-like fashion
+	 * load the NativeImage for a given MC texture
 	 */
-	private static Identifier generateTexture(ResourceManager resourceManager, int texWidth, int texHeight) throws IOException {
-		try (NativeImage srcTex = loadNative(resourceManager, PACKED_ICE_TEXTURE)) {
+	private static NativeImage loadNative(ResourceManager resourceManager, Identifier identifier) throws IOException {
+		return TextureContents.load(resourceManager, identifier).image();
+	}
+
+	private record IceTextureProvider(int ogWidth, int ogHeight) implements TextureProvider<TextureContents, TextureResources> {
+		private static final Identifier PACKED_ICE_TEXTURE = Identifier.withDefaultNamespace("textures/block/packed_ice.png");
+		private static final boolean DEBUG_TEXTURES = Boolean.getBoolean(Enchancement.MOD_ID + ".debug_frozen_textures");
+
+		/**
+		 * create a new texture of width x height by repeating the source texture in a grid-like fashion
+		 */
+		@Override
+		public TextureContents prepareState(ResourceManager resourceManager, Identifier identifier) throws IOException {
+			NativeImage srcTex = loadNative(resourceManager, PACKED_ICE_TEXTURE);
 			if (srcTex.getWidth() == 0 || srcTex.getHeight() == 0) {
 				throw new IllegalStateException(String.format("bad resourcepack, texture for %s was %sx%s, this is not allowed!", PACKED_ICE_TEXTURE, srcTex.getWidth(), srcTex.getHeight()));
 			}
-			int width = texWidth;
-			int height = texHeight;
+			int width = ogWidth();
+			int height = ogHeight();
 			// only apply to properly scaled textures
-			if (texWidth % 16 == 0 && texHeight % 16 == 0) {
+			if (ogWidth() % 16 == 0 && ogHeight() % 16 == 0) {
 				// if there is a resource pack with larger than 16x textures, scale the result texture resolution accordingly
-				width = srcTex.getWidth() * (texWidth / 16);
-				height = srcTex.getHeight() * (texHeight / 16);
+				width = srcTex.getWidth() * (ogWidth() / 16);
+				height = srcTex.getHeight() * (ogHeight() / 16);
 			}
 			NativeImage destTex = new NativeImage(width, height, false);
 			// manually write each pixel of the target texture
@@ -73,7 +86,6 @@ public class FrozenReloadListener implements ResourceManagerReloadListener {
 					destTex.setPixel(dx, dy, srcTex.getPixel(dx % srcTex.getWidth(), dy % srcTex.getHeight()));
 				}
 			}
-			Identifier textureID = Enchancement.id(String.format("textures/generated/frozen_%sx%s", width, height));
 			// if in debug mode, output generated textures to the current game directory
 			if (DEBUG_TEXTURES) {
 				try {
@@ -86,15 +98,27 @@ public class FrozenReloadListener implements ResourceManagerReloadListener {
 					Enchancement.LOGGER.warn(exception.getLocalizedMessage());
 				}
 			}
-			Minecraft.getInstance().getTextureManager().register(textureID, new DynamicTexture(textureID::toString, destTex));
-			return textureID;
+			return new TextureContents(destTex, null);
 		}
-	}
 
-	/**
-	 * load the NativeImage for a given MC texture
-	 */
-	private static NativeImage loadNative(ResourceManager resourceManager, Identifier identifier) throws IOException {
-		return TextureContents.load(resourceManager, identifier).image();
+		@Override
+		public TextureContents missingState() {
+			return TextureContents.createMissing();
+		}
+
+		@Override
+		public TextureResources createTexture(TextureContents state, Identifier identifier) {
+			return TextureResources.from2dImage(identifier::toString, state.image());
+		}
+
+		@Override
+		public void dumpContents(Identifier identifier, Path outputDirectory, TextureResources texture) {
+			texture.dumpContents(identifier, outputDirectory);
+		}
+
+		@Override
+		public void releaseTexture(TextureResources texture) {
+			texture.close();
+		}
 	}
 }

@@ -25,26 +25,26 @@ public class EnchancementSoundsProvider extends FabricSoundsProvider {
 		exporter.add(EnchancementSoundEvents.BRIMSTONE_TRAVEL, of().subtitle("subtitles.enchancement.entity.brimstone.travel")
 				.sound(ofFile(id("entity/brimstone/travel"))));
 		exporter.add(EnchancementSoundEvents.SHARD_SHATTER, of().subtitle("subtitles.enchancement.entity.shard.shatter")
-				.sound(ofEvent(SoundEvents.GLASS_BREAK)));
+				.sound(ofEvent(SoundEvents.GLASS.breakSound().get())));
 		exporter.add(EnchancementSoundEvents.FISHING_BOBBER_GRAPPLE, of().subtitle("subtitles.enchancement.entity.fishing_bobber.grapple")
 				.sound(ofFile(id("entity/fishing_bobber/grapple1")).volume(0.5F))
 				.sound(ofFile(id("entity/fishing_bobber/grapple2")).volume(0.5F))
 				.sound(ofFile(id("entity/fishing_bobber/grapple3")).volume(0.5F)));
 
 		exporter.add(EnchancementSoundEvents.GENERIC_AIR_JUMP, of().subtitle("subtitles.enchancement.entity.generic.air_jump")
-				.sound(ofEvent(SoundEvents.SAND_BREAK)));
+				.sound(ofEvent(SoundEvents.SAND.breakSound().get())));
 		exporter.add(EnchancementSoundEvents.GENERIC_BOOST_DEFAULT, of().subtitle("subtitles.enchancement.entity.generic.boost")
 				.sound(ofEvent(SoundEvents.POINTED_DRIPSTONE_DRIP_WATER)));
 		exporter.add(EnchancementSoundEvents.GENERIC_BOOST_WATER, of().subtitle("subtitles.enchancement.entity.generic.boost")
-				.sound(ofEvent(SoundEvents.BUBBLE_POP)));
+				.sound(ofEvent(SoundEvents.HUD_BUBBLE_POP)));
 		exporter.add(EnchancementSoundEvents.GENERIC_BOOST_LAVA, of().subtitle("subtitles.enchancement.entity.generic.boost")
 				.sound(ofEvent(SoundEvents.LAVA_POP)));
 		exporter.add(EnchancementSoundEvents.GENERIC_BOOST_POWDER_SNOW, of().subtitle("subtitles.enchancement.entity.generic.boost")
-				.sound(ofEvent(SoundEvents.POWDER_SNOW_BREAK)));
+				.sound(ofEvent(SoundEvents.POWDER_SNOW.breakSound().get())));
 		exporter.add(EnchancementSoundEvents.GENERIC_BURY, of().subtitle("subtitles.enchancement.entity.generic.bury")
 				.sound(ofEvent(SoundEvents.SHOVEL_FLATTEN)));
 		exporter.add(EnchancementSoundEvents.GENERIC_DASH, of().subtitle("subtitles.enchancement.entity.generic.dash")
-				.sound(ofEvent(SoundEvents.SAND_BREAK)));
+				.sound(ofEvent(SoundEvents.SAND.breakSound().get())));
 		exporter.add(EnchancementSoundEvents.GENERIC_E_METER_FLOAT, of().subtitle("subtitles.enchancement.entity.generic.e_meter.float")
 				.sound(ofFile(id("entity/e_meter_float"))));
 		exporter.add(EnchancementSoundEvents.GENERIC_ERUPT, of().subtitle("subtitles.enchancement.entity.generic.erupt")
@@ -58,7 +58,7 @@ public class EnchancementSoundsProvider extends FabricSoundsProvider {
 		exporter.add(EnchancementSoundEvents.GENERIC_SPARK, of().subtitle("subtitles.enchancement.entity.generic.spark")
 				.sound(ofFile(id("entity/spark"))));
 		exporter.add(EnchancementSoundEvents.GENERIC_STRAFE, of().subtitle("subtitles.enchancement.entity.generic.strafe")
-				.sound(ofEvent(SoundEvents.SAND_BREAK)));
+				.sound(ofEvent(SoundEvents.SAND.breakSound().get())));
 		exporter.add(EnchancementSoundEvents.GENERIC_TELEPORT, of().subtitle("subtitles.enchancement.entity.generic.teleport")
 				.sound(ofEvent(SoundEvents.PLAYER_TELEPORT)));
 		exporter.add(EnchancementSoundEvents.GENERIC_WARDENSPINE, of().subtitle("subtitles.enchancement.entity.generic.wardenspine")

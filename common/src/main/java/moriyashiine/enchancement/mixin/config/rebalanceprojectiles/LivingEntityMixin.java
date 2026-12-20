@@ -26,7 +26,7 @@ public abstract class LivingEntityMixin extends Entity {
 		super(type, level);
 	}
 
-	@ModifyVariable(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)F"), argsOnly = true)
+	@ModifyVariable(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Ljava/util/Optional;"), argsOnly = true)
 	private float enchancement$rebalanceProjectiles(float damage, ServerLevel level, DamageSource source) {
 		if (source.getDirectEntity() instanceof Projectile projectile) {
 			boolean enabled = EnchancementConfig.rebalanceProjectiles;

@@ -12,13 +12,15 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.Optional;
+
 @Mixin(LivingEntity.class)
 public class LivingEntityMixin {
 	@Inject(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/component/BlocksAttacks;onBlocked(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;)V"))
-	private void enchancement$rebalanceEquipment(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Float> cir, @Local(name = "itemInUse") ItemStack itemInUse, @Local(name = "damageBlocked") float damageBlocked) {
+	private void enchancement$rebalanceEquipment(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Float> cir, @Local(name = "itemInUse") ItemStack itemInUse, @Local(name = "damageBlocked") Optional<Float> damageBlocked) {
 		if (EnchancementConfig.rebalanceEquipment) {
 			EnchancementEntityComponents.LIMIT_BLOCKS_ATTACKS.maybeGet(this).ifPresent(limitBlocksAttacks -> {
-				float toDamage = damageBlocked;
+				float toDamage = damageBlocked.get();
 				boolean player = false;
 				if (source.getDirectEntity() instanceof LivingEntity attacker) {
 					toDamage += attacker.getSecondsToDisableBlocking();

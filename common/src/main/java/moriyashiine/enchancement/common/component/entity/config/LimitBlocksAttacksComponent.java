@@ -75,7 +75,7 @@ public class LimitBlocksAttacksComponent implements AutoSyncedComponent, CommonT
 
 	public int getBarWidth(ItemStack stack) {
 		int charge = charges.getOrDefault(stack.getItem(), 0);
-		return Mth.clamp(Math.round(13 - charge * 13F / MAX_CHARGE), 0, 13);
+		return Math.clamp(Math.round(13 - charge * 13F / MAX_CHARGE), 0, 13);
 	}
 
 	public void damage(ItemStack stack, float damage, boolean player) {

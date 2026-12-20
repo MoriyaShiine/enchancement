@@ -1,6 +1,6 @@
 {
   "values": [
 	"#c:bosses",
-	"#minecraft:freeze_immune_entity_types"
+	"#minecraft:immune_to_freezing"
   ]
 }

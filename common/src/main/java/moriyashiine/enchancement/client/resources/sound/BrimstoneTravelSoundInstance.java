@@ -54,7 +54,7 @@ public class BrimstoneTravelSoundInstance extends AbstractTickableSoundInstance 
 				}
 			}
 		}
-		pitchModifier = Mth.clamp(pitchModifier, 0, 0.5F);
+		pitchModifier = Math.clamp(pitchModifier, 0, 0.5F);
 		pitch = Mth.lerp(entity.getDamage() / 12F, 1.5F, 1) + pitchModifier;
 		previousPos = pos;
 	}

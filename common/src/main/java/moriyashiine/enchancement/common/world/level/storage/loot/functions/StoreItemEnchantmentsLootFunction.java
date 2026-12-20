@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
@@ -61,6 +62,10 @@ public class StoreItemEnchantmentsLootFunction extends LootItemConditionalFuncti
 		}
 		stack.enchant(enchantments.get(context.getRandom().nextInt(enchantments.size())), 1);
 		return stack;
+	}
+
+	@Override
+	protected void validateCustom(ValidationContext context) {
 	}
 
 	private Item getItem() {

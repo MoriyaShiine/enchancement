@@ -38,7 +38,7 @@ public class EnchancementEntityTypeTagsProvider extends FabricTagsProvider.Entit
 				.forceAddTag(EntityTypeTags.CAN_WEAR_NAUTILUS_ARMOR);
 		builder(EnchancementEntityTypeTags.CANNOT_FREEZE)
 				.forceAddTag(ConventionalEntityTypeTags.BOSSES)
-				.forceAddTag(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES);
+				.forceAddTag(EntityTypeTags.IMMUNE_TO_FREEZING);
 		builder(EnchancementEntityTypeTags.VEIL_IMMUNE)
 				.forceAddTag(ConventionalEntityTypeTags.BOSSES)
 				.add(EntityTypeIds.ELDER_GUARDIAN)

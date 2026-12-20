@@ -4,10 +4,9 @@ import moriyashiine.enchancement.common.Enchancement;
 import moriyashiine.enchancement.common.component.entity.enchantmenteffectcomponenttype.RotationBurstComponent;
 import moriyashiine.enchancement.common.init.EnchancementEntityComponents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -17,15 +16,15 @@ public class RotationBurstHudElement implements HudElement {
 	private static final Identifier PROGRESS_TEXTURE = Enchancement.id("hud/burst_progress");
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		Player player = Minecraft.getInstance().player;
 		if (player != null && !player.isSpectator()) {
 			RotationBurstComponent rotationBurst = EnchancementEntityComponents.ROTATION_BURST.get(player.getControlledVehicle() instanceof LivingEntity living ? living : player);
 			if (rotationBurst.hasEffect() && rotationBurst.getCooldown() > 0) {
 				int x = graphics.guiWidth() / 2 - 5, y = graphics.guiHeight() / 2 + 18;
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND_TEXTURE, x, y, 10, 4);
+				graphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND_TEXTURE, x, y, 10, 4);
 				if (rotationBurst.getCooldown() < rotationBurst.getLastCooldown()) {
-					graphics.blitSprite(RenderPipelines.GUI_TEXTURED, PROGRESS_TEXTURE, 10, 4, 0, 0, x, y, (int) (11 - (rotationBurst.getCooldown() / (float) rotationBurst.getLastCooldown()) * 10), 4);
+					graphics.blitSprite(GuiPipeline.TEXTURED, PROGRESS_TEXTURE, 10, 4, 0, 0, x, y, (int) (11 - (rotationBurst.getCooldown() / (float) rotationBurst.getLastCooldown()) * 10), 4);
 				}
 			}
 		}

@@ -11,6 +11,7 @@ import moriyashiine.strawberrylib.api.module.SLibClientUtils;
 import moriyashiine.strawberrylib.api.module.SLibUtils;
 import moriyashiine.strawberrylib.api.objects.enums.SubmersionGate;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvent;
@@ -142,7 +143,7 @@ public class BoostInFluidComponent implements AutoSyncedComponent, CommonTicking
 			if (shouldBoost) {
 				ParticleOptions main = ParticleTypes.SPLASH, secondary = ParticleTypes.SPLASH, tertiary = ParticleTypes.SPLASH;
 				if (currentSubmersion == SubmersionGate.WATER_ONLY) {
-					main = ParticleTypes.BUBBLE_COLUMN_UP;
+					main = BubbleColumnUpParticleOptions.HALF_POP;
 					tertiary = ParticleTypes.BUBBLE;
 				} else if (currentSubmersion == SubmersionGate.LAVA_ONLY) {
 					main = secondary = tertiary = ParticleTypes.LAVA;

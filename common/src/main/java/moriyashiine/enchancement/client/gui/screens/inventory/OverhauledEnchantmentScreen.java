@@ -1,5 +1,6 @@
 package moriyashiine.enchancement.client.gui.screens.inventory;
 
+import moriyashiine.enchancement.client.event.config.EnchantmentDescriptionsClientEvent;
 import moriyashiine.enchancement.common.Enchancement;
 import moriyashiine.enchancement.common.EnchancementConfig;
 import moriyashiine.enchancement.common.util.EnchancementUtil;
@@ -8,11 +9,11 @@ import moriyashiine.enchancement.common.world.inventory.OverhauledEnchantmentMen
 import moriyashiine.strawberrylib.api.module.SLibClientUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.object.book.BookModel;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -82,25 +83,19 @@ public class OverhauledEnchantmentScreen extends AbstractContainerScreen<Overhau
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
-		extractTooltip(graphics, mouseX, mouseY);
-	}
-
-	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractBackground(graphics, mouseX, mouseY, a);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 		int strength = 0;
 		int left = (width - imageWidth) / 2;
 		int top = (height - imageHeight) / 2 - 16;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, ENCHANTING_TABLE_LOCATION, left, top, 0, 0, imageWidth, imageHeight, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, ENCHANTING_TABLE_LOCATION, left, top, 0, 0, imageWidth, imageHeight, 256, 256);
 		extractBookshelfAmount(graphics, left, top);
 		if (minecraft.player != null && menu.canEnchant(minecraft.player, true)) {
 			strength = EnchancementUtil.hasWeakEnchantments(menu.getSlot(0).getItem()) ? 1 : 2;
-			extractMain(graphics, mouseX, mouseY, left, top);
+			extractMain(graphics, graphics.mouseX(), graphics.mouseY(), left, top);
 		}
-		extractStrengthOrbs(graphics, a, left, top, strength);
-		extractChiseledModeWarning(graphics, mouseX, mouseY, left, top);
+		extractStrengthOrbs(graphics, left, top, strength);
+		extractChiseledModeWarning(graphics, graphics.mouseX(), graphics.mouseY(), left, top);
 		extractBook(graphics, left, top + 16);
 		extractEnchantingMaterial(graphics, left, top);
 	}
@@ -133,20 +128,20 @@ public class OverhauledEnchantmentScreen extends AbstractContainerScreen<Overhau
 		if (menu.validEnchantments.size() > PAGE_SIZE) {
 			if (isInUpButtonBounds(left, top, (int) event.x(), (int) event.y()) && menu.clickMenuButton(minecraft.player, 1)) {
 				minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 1);
-				minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1));
+				minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 				flip += 1;
 				return true;
 			}
 			if (isInDownButtonBounds(left, top, (int) event.x(), (int) event.y()) && menu.clickMenuButton(minecraft.player, 2)) {
 				minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 2);
-				minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1));
+				minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 				flip -= 1;
 				return true;
 			}
 		}
 		if (highlightedEnchantmentIndex >= 0 && menu.clickMenuButton(minecraft.player, highlightedEnchantmentIndex + PAGE_SIZE)) {
 			minecraft.gameMode.handleInventoryButtonClick(menu.containerId, highlightedEnchantmentIndex + PAGE_SIZE);
-			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1));
+			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 			return true;
 		}
 		return super.mouseClicked(event, doubleClick);
@@ -179,8 +174,8 @@ public class OverhauledEnchantmentScreen extends AbstractContainerScreen<Overhau
 		} else {
 			open -= 0.2F;
 		}
-		open = Mth.clamp(open, 0, 1);
-		float diff = Mth.clamp((flipT - flip) * 0.4F, -0.2F, 0.2F);
+		open = Math.clamp(open, 0, 1);
+		float diff = Math.clamp((flipT - flip) * 0.4F, -0.2F, 0.2F);
 		flipA = flipA + (diff - flipA) * 0.9F;
 		flip = flip + flipA;
 	}
@@ -191,7 +186,7 @@ public class OverhauledEnchantmentScreen extends AbstractContainerScreen<Overhau
 		graphics.pose().scale(0.5F, 0.5F);
 		String bookshelfCountText = bookshelfCount + "/" + 15;
 		graphics.setTooltipForNextFrame(minecraft.font, Component.literal(bookshelfCountText), (left + 178) * 2, (top + BOOKSHELF_Y + 20) * 2);
-		graphics.extractDeferredElements(0, 0, 0);
+		graphics.extractDeferredElements();
 		graphics.pose().scale(1, 1);
 		graphics.pose().popMatrix();
 	}
@@ -199,18 +194,18 @@ public class OverhauledEnchantmentScreen extends AbstractContainerScreen<Overhau
 	private void extractMain(GuiGraphicsExtractor graphics, int mouseX, int mouseY, int left, int top) {
 		if (menu.validEnchantments.size() > PAGE_SIZE) {
 			if (isInUpButtonBounds(left, top, mouseX, mouseY)) {
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, UP_ARROW_HIGHLIGHTED_LOCATION, left + 154, top + UP_Y, 16, 16);
+				graphics.blitSprite(GuiPipeline.TEXTURED, UP_ARROW_HIGHLIGHTED_LOCATION, left + 154, top + UP_Y, 16, 16);
 			} else {
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, UP_ARROW_LOCATION, left + 154, top + UP_Y, 16, 16);
+				graphics.blitSprite(GuiPipeline.TEXTURED, UP_ARROW_LOCATION, left + 154, top + UP_Y, 16, 16);
 			}
 			if (isInDownButtonBounds(left, top, mouseX, mouseY)) {
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, DOWN_ARROW_HIGHLIGHTED_LOCATION, left + 154, top + DOWN_Y, 16, 16);
+				graphics.blitSprite(GuiPipeline.TEXTURED, DOWN_ARROW_HIGHLIGHTED_LOCATION, left + 154, top + DOWN_Y, 16, 16);
 			} else {
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, DOWN_ARROW_LOCATION, left + 154, top + DOWN_Y, 16, 16);
+				graphics.blitSprite(GuiPipeline.TEXTURED, DOWN_ARROW_LOCATION, left + 154, top + DOWN_Y, 16, 16);
 			}
 		}
 		if (isInEnchantButtonBounds(left, top, mouseX, mouseY)) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, CHECKMARK_HIGHLIGHTED_LOCATION, left + 154, top + ENCHANT_Y, 16, 16);
+			graphics.blitSprite(GuiPipeline.TEXTURED, CHECKMARK_HIGHLIGHTED_LOCATION, left + 154, top + ENCHANT_Y, 16, 16);
 			if (infoTexts == null) {
 				MutableComponent expCost = Component.translatable("tooltip." + Enchancement.MOD_ID + ".experience_level_cost", menu.getCost()).withStyle(ChatFormatting.GREEN);
 				MutableComponent lapisCost = Component.translatable("tooltip." + Enchancement.MOD_ID + ".material_cost", menu.getCost(), Component.translatable(Items.LAPIS_LAZULI.getDescriptionId())).withStyle(ChatFormatting.GREEN);
@@ -238,7 +233,7 @@ public class OverhauledEnchantmentScreen extends AbstractContainerScreen<Overhau
 			}
 			graphics.setComponentTooltipForNextFrame(font, infoTexts, mouseX, mouseY);
 		} else {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, CHECKMARK_LOCATION, left + 154, top + ENCHANT_Y, 16, 16);
+			graphics.blitSprite(GuiPipeline.TEXTURED, CHECKMARK_LOCATION, left + 154, top + ENCHANT_Y, 16, 16);
 			infoTexts = null;
 		}
 		highlightedEnchantmentIndex = -1;
@@ -260,13 +255,13 @@ public class OverhauledEnchantmentScreen extends AbstractContainerScreen<Overhau
 				}
 				if (infoTexts == null) {
 					MutableComponent tooltipName = enchantment.value().description().copy().withStyle(ChatFormatting.GRAY);
-					MutableComponent tooltipDescription = Component.translatable(EnchancementUtil.getTranslationKey(enchantment) + ".desc").withStyle(ChatFormatting.DARK_GRAY);
-					if (tooltipDescription.getString().isEmpty()) {
+					List<Component> tooltipDescription = EnchantmentDescriptionsClientEvent.getWrappedDescription(enchantment);
+					if (tooltipDescription == null) {
 						infoTexts = List.of(tooltipName);
 					} else {
 						infoTexts = new ArrayList<>();
 						infoTexts.add(tooltipName);
-						infoTexts.addAll(SLibClientUtils.wrapText(Component.literal(" - ").withStyle(ChatFormatting.GRAY).append(tooltipDescription)));
+						infoTexts.addAll(tooltipDescription);
 					}
 				}
 				graphics.setComponentTooltipForNextFrame(font, infoTexts, mouseX, mouseY);
@@ -276,13 +271,13 @@ public class OverhauledEnchantmentScreen extends AbstractContainerScreen<Overhau
 		}
 	}
 
-	private void extractStrengthOrbs(GuiGraphicsExtractor graphics, float a, int left, int top, int strength) {
+	private void extractStrengthOrbs(GuiGraphicsExtractor graphics, int left, int top, int strength) {
 		for (int i = 2; i > 0; i--) {
-			int startX = left + 39 + Mth.lerpInt(Mth.lerp(a, oOpen, open), 0, 4);
+			int startX = left + 39 + Mth.lerpInt(Mth.lerp(graphics.partialTicks(), oOpen, open), 0, 4);
 			int startY = top + 41 - (i * 10);
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, STRENGTH_LOCATION, startX, startY, 8, 8);
+			graphics.blitSprite(GuiPipeline.TEXTURED, STRENGTH_LOCATION, startX, startY, 8, 8);
 			if (i <= strength) {
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, STRENGTH_HIGHLIGHTED_LOCATION, startX, startY, 8, 8);
+				graphics.blitSprite(GuiPipeline.TEXTURED, STRENGTH_HIGHLIGHTED_LOCATION, startX, startY, 8, 8);
 			}
 		}
 	}
@@ -317,7 +312,7 @@ public class OverhauledEnchantmentScreen extends AbstractContainerScreen<Overhau
 		if (!menu.getEnchantingMaterial().isEmpty()) {
 			context.item(menu.getEnchantingMaterial().get(Math.min(materialIndex, menu.getEnchantingMaterial().size() - 1)).value().getDefaultInstance(), (width - imageWidth) / 2 + 25, (height - imageHeight) / 2 + 51);
 			// rendering the slot texture again after the item mimics transparency
-			context.blit(RenderPipelines.GUI_TEXTURED, ENCHANTING_TABLE_LOCATION, left + 25, top + 67, 25, 67, 16, 16, 16, 16, 256, 256, 0x7FFFFFFF);
+			context.blit(GuiPipeline.TEXTURED, ENCHANTING_TABLE_LOCATION, left + 25, top + 67, 25, 67, 16, 16, 16, 16, 256, 256, 0x7FFFFFFF);
 		}
 	}
 

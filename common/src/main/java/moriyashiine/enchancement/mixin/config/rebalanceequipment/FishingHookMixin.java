@@ -16,19 +16,19 @@ import java.util.Set;
 
 @Mixin(FishingHook.class)
 public class FishingHookMixin {
-	@WrapOperation(method = "pullEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V"))
-	private void enchancement$rebalanceEquipment(Entity instance, Vec3 deltaMovement, Operation<Void> original) {
+	@WrapOperation(method = "pullEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;addDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V"))
+	private void enchancement$rebalanceEquipment(Entity instance, Vec3 momentum, Operation<Void> original) {
 		if (EnchancementConfig.rebalanceEquipment) {
 			if (!instance.level().isClientSide()) {
 				Set<Entity> entities = SyncHookedMovementDeltaPayload.getEntities(instance);
-				entities.forEach(entity -> original.call(entity, deltaMovement));
-				PlayerLookup.tracking(instance).forEach(foundPlayer -> SyncHookedMovementDeltaPayload.send(foundPlayer, instance, deltaMovement));
+				entities.forEach(entity -> original.call(entity, momentum));
+				PlayerLookup.tracking(instance).forEach(foundPlayer -> SyncHookedMovementDeltaPayload.send(foundPlayer, instance, momentum));
 				if (instance instanceof ServerPlayer player) {
-					SyncHookedMovementDeltaPayload.send(player, player, deltaMovement);
+					SyncHookedMovementDeltaPayload.send(player, player, momentum);
 				}
 			}
 		} else {
-			original.call(instance, deltaMovement);
+			original.call(instance, momentum);
 		}
 	}
 }

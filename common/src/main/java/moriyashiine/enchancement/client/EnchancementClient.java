@@ -39,10 +39,11 @@ import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.fabric.api.resource.v1.reloader.ResourceReloaderKeys;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.particle.BubbleParticle;
-import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.server.packs.PackType;
+
+import static moriyashiine.strawberrylib.api.module.SLibClientRegistries.registerEntityRenderer;
+import static moriyashiine.strawberrylib.api.module.SLibClientRegistries.registerMenuScreen;
 
 public class EnchancementClient implements ClientModInitializer {
 	private static final KeyMapping.Category KEYMAPPING_CATEGORY = KeyMapping.Category.register(Enchancement.id(Enchancement.MOD_ID));
@@ -62,7 +63,7 @@ public class EnchancementClient implements ClientModInitializer {
 		initParticles();
 		initPayloads();
 		initEvents();
-		MenuScreens.register(EnchancementMenuTypes.OVERHAULED_ENCHANTING_TABLE, OverhauledEnchantmentScreen::new);
+		registerMenuScreen(EnchancementMenuTypes.OVERHAULED_ENCHANTING_TABLE, OverhauledEnchantmentScreen::new);
 		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(FrozenReloadListener.ID, FrozenReloadListener.INSTANCE);
 		ResourceLoader.get(PackType.CLIENT_RESOURCES).addListenerOrdering(ResourceReloaderKeys.Client.TEXTURES, FrozenReloadListener.ID);
 		FabricLoader.getInstance().getModContainer(Enchancement.MOD_ID).ifPresent(modContainer -> ResourceLoader.registerBuiltinPack(Enchancement.id("alternate_air_jump"), modContainer, PackActivationType.NORMAL));
@@ -77,10 +78,10 @@ public class EnchancementClient implements ClientModInitializer {
 	private void initEntities() {
 		ModelLayerRegistry.registerModelLayer(FrozenPlayerModel.LAYER, () -> FrozenPlayerModel.createBodyLayer(false));
 		ModelLayerRegistry.registerModelLayer(FrozenPlayerModel.LAYER_SLIM, () -> FrozenPlayerModel.createBodyLayer(true));
-		EntityRenderers.register(EnchancementEntityTypes.AMETHYST_SHARD, AmethystShardRenderer::new);
-		EntityRenderers.register(EnchancementEntityTypes.BRIMSTONE, BrimstoneRenderer::new);
-		EntityRenderers.register(EnchancementEntityTypes.ICE_SHARD, IceShardRenderer::new);
-		EntityRenderers.register(EnchancementEntityTypes.TORCH, TorchRenderer::new);
+		registerEntityRenderer(EnchancementEntityTypes.AMETHYST_SHARD, AmethystShardRenderer::new);
+		registerEntityRenderer(EnchancementEntityTypes.BRIMSTONE, BrimstoneRenderer::new);
+		registerEntityRenderer(EnchancementEntityTypes.ICE_SHARD, IceShardRenderer::new);
+		registerEntityRenderer(EnchancementEntityTypes.TORCH, TorchRenderer::new);
 
 		ModelLayerRegistry.registerModelLayer(MobSpinAttackEffectModel.LAYER, MobSpinAttackEffectModel::createLayer);
 	}

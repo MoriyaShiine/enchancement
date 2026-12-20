@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
-import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -25,7 +24,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, S extend
 
 	@ModifyExpressionValue(method = "getRenderType", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;getTextureLocation(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)Lnet/minecraft/resources/Identifier;"))
 	private Identifier enchancement$freeze(Identifier original, S state) {
-		@Nullable FrozenRenderState frozenRenderState = state.getData(FrozenRenderState.KEY);
+		FrozenRenderState frozenRenderState = state.getData(FrozenRenderState.KEY);
 		if (frozenRenderState != null && frozenRenderState.frozen) {
 			return FrozenReloadListener.INSTANCE.getTexture(original);
 		}

@@ -4,10 +4,9 @@ import moriyashiine.enchancement.common.Enchancement;
 import moriyashiine.enchancement.common.component.entity.enchantmenteffectcomponenttype.EMeterComponent;
 import moriyashiine.enchancement.common.init.EnchancementEntityComponents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -27,7 +26,7 @@ public class EMeterHudElement implements HudElement {
 	public static int yOffset = 0;
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		Minecraft client = Minecraft.getInstance();
 		Player player = client.player;
 		if (player != null && !player.isSpectator()) {
@@ -42,13 +41,13 @@ public class EMeterHudElement implements HudElement {
 						case 1 -> filledMeters > i ? TWO_FULL : TWO_EMPTY;
 						default -> filledMeters > i ? ONE_FULL : ONE_EMPTY;
 					};
-					graphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, x + i * 9, y, 8, 8);
+					graphics.blitSprite(GuiPipeline.TEXTURED, texture, x + i * 9, y, 8, 8);
 				}
 				Identifier texture = filledMeters == 9 ? MAX_FULL : MAX_EMPTY;
 				if (eMeter.reachedMax()) {
 					texture = client.level.getGameTime() % 6 >= 3 ? MAX_FULL_ALTERNATE : MAX_FULL;
 				}
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, x + 8 * 9 - 1, y - 4, 16, 16);
+				graphics.blitSprite(GuiPipeline.TEXTURED, texture, x + 8 * 9 - 1, y - 4, 16, 16);
 			}
 		}
 		yOffset = getYOffset(1, 0);

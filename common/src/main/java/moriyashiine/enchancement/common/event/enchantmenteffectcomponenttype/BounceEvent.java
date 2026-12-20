@@ -22,7 +22,7 @@ public class BounceEvent implements PreventFallDamageEvent {
 	public TriState preventsFallDamage(Level level, LivingEntity entity, double fallDistance, float damageModifier, DamageSource source) {
 		if (source.is(EnchancementDamageTypeTags.IS_SAFE_FALL) && fallDistance > entity.getMaxFallDistance() && EnchancementUtil.hasAnyEnchantmentsWith(entity, EnchancementEnchantmentEffectComponentTypes.BOUNCE)) {
 			if (fallDistance > entity.getMaxFallDistance() + 1) {
-				SLibUtils.playSound(entity, SoundEvents.SLIME_BLOCK_FALL);
+				SLibUtils.playSound(entity, SoundEvents.SLIME_BLOCK.fallSound());
 				BounceComponent bounce = EnchancementEntityComponents.BOUNCE.get(entity);
 				if (!bounce.wasHurtRecently()) {
 					double bounceStrength = EnchancementUtil.altLog(1.05, fallDistance / 7, 1 / 16F);

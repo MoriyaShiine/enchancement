@@ -22,7 +22,7 @@ public abstract class LocalPlayerMixin extends AbstractClientPlayer {
 		return allowedInShallowWater || EnchancementUtil.hasAnyEnchantmentsWith(this, EnchancementEnchantmentEffectComponentTypes.FLUID_WALKING);
 	}
 
-	@ModifyExpressionValue(method = "shouldStopSwimSprinting", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isInWater()Z"))
+	@ModifyExpressionValue(method = "shouldStopSwimSprinting", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isInSwimmableLiquid()Z"))
 	private boolean enchancement$fluidWalkingStop(boolean original) {
 		return original && !EnchancementUtil.hasAnyEnchantmentsWith(this, EnchancementEnchantmentEffectComponentTypes.FLUID_WALKING);
 	}

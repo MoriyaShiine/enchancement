@@ -37,11 +37,14 @@ public class EnchantmentDescriptionsClientEvent {
 		public void getTooltip(ItemStack stack, Item.TooltipContext tooltipContext, TooltipFlag tooltipFlag, List<Component> lines) {
 			if (enableDescriptions()) {
 				EnchantmentHelper.getEnchantmentsForCrafting(stack).keySet().forEach(enchantment -> {
+					String translationKey = EnchancementUtil.getTranslationKey(enchantment);
 					for (int i = 0; i < lines.size(); i++) {
-						List<Component> description = getDescription(lines.get(i), enchantment);
-						if (description != null) {
-							lines.addAll(i + 1, description);
-							break;
+						if (lines.get(i).getContents() instanceof TranslatableContents translatable && translatable.getKey().equals(translationKey)) {
+							Component description = getDescription(enchantment);
+							if (description != null) {
+								lines.add(i + 1, description);
+								break;
+							}
 						}
 					}
 				});
@@ -72,13 +75,19 @@ public class EnchantmentDescriptionsClientEvent {
 		return EnchancementConfig.enchantmentDescriptions && !Enchancement.commonEnchantmentDescriptionsModLoaded;
 	}
 
-	public static @Nullable List<Component> getDescription(Component component, Holder<Enchantment> enchantment) {
+	public static @Nullable Component getDescription(Holder<Enchantment> enchantment) {
 		String translationKey = EnchancementUtil.getTranslationKey(enchantment);
-		if (component.getContents() instanceof TranslatableContents translatable && translatable.getKey().equals(translationKey)) {
-			MutableComponent description = Component.translatable(translationKey + ".desc").withStyle(ChatFormatting.DARK_GRAY);
-			if (!description.getString().isEmpty()) {
-				return SLibClientUtils.wrapText(Component.literal(" - ").withStyle(ChatFormatting.GRAY).append(description));
-			}
+		MutableComponent description = Component.translatable(translationKey + ".desc").withStyle(ChatFormatting.DARK_GRAY);
+		if (!description.getString().isEmpty()) {
+			return Component.literal(" - ").withStyle(ChatFormatting.GRAY).append(description);
+		}
+		return null;
+	}
+
+	public static @Nullable List<Component> getWrappedDescription(Holder<Enchantment> enchantment) {
+		Component description = getDescription(enchantment);
+		if (description != null) {
+			return SLibClientUtils.wrapText(description);
 		}
 		return null;
 	}

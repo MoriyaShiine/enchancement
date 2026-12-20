@@ -6,9 +6,9 @@ import moriyashiine.enchancement.common.Enchancement;
 import net.fabricmc.fabric.api.item.v1.EnchantingContext;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -88,7 +88,7 @@ public final class StoredEnchantmentsTooltipComponent implements ClientTooltipCo
 			Component name = Enchantment.getFullname(enchantment, enchantments.getLevel(enchantment));
 			width = Math.max(width, (getIcons(enchantment).isEmpty() ? 0 : 18) + font.width(name));
 			height += 18;
-			List<Component> description = EnchantmentDescriptionsClientEvent.getDescription(name, enchantment);
+			List<Component> description = EnchantmentDescriptionsClientEvent.getWrappedDescription(enchantment);
 			if (description != null) {
 				for (Component text : description) {
 					width = Math.max(width, font.width(text));
@@ -110,7 +110,7 @@ public final class StoredEnchantmentsTooltipComponent implements ClientTooltipCo
 			Component name = Enchantment.getFullname(enchantment, enchantments.getLevel(enchantment));
 			graphics.text(font, name, x + (hasIcon ? 18 : 0), y + 5, -1, true);
 			y += 18;
-			List<Component> description = EnchantmentDescriptionsClientEvent.getDescription(name, enchantment);
+			List<Component> description = EnchantmentDescriptionsClientEvent.getWrappedDescription(enchantment);
 			if (description != null) {
 				for (Component component : description) {
 					graphics.text(font, component, x, y, -1, true);
@@ -153,16 +153,16 @@ public final class StoredEnchantmentsTooltipComponent implements ClientTooltipCo
 		}
 		int size = icons.size();
 		if (size == 1) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, icons.getFirst(), x, y, 16, 16);
+			graphics.blitSprite(GuiPipeline.TEXTURED, icons.getFirst(), x, y, 16, 16);
 			return true;
 		}
 		double time = Util.getMillis() / 1500d;
 		double i = Mth.positiveModulo(time, size);
 		float alpha = (float) (Math.min(Mth.frac(i), 0.25) / 0.25);
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, icons.get((int) i), x, y, 16, 16, ARGB.color(alpha, -1));
+		graphics.blitSprite(GuiPipeline.TEXTURED, icons.get((int) i), x, y, 16, 16, ARGB.color(alpha, -1));
 		if (alpha < 1) {
 			Identifier icon = i - 1 < 0 ? icons.getLast() : icons.get((int) (i - 1));
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, icon, x, y, 16, 16, ARGB.color(1 - alpha, -1));
+			graphics.blitSprite(GuiPipeline.TEXTURED, icon, x, y, 16, 16, ARGB.color(1 - alpha, -1));
 		}
 		return true;
 	}

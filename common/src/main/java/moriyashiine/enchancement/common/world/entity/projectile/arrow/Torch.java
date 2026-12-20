@@ -109,13 +109,13 @@ public class Torch extends AbstractArrow {
 						state = Blocks.TORCH.getStateForPlacement(context);
 						if (state != null && state.canSurvive(level(), pos)) {
 							level().setBlockAndUpdate(pos, state);
-							playSound(Blocks.TORCH.defaultBlockState().getSoundType().getPlaceSound(), 1, 1);
+							playSound(Blocks.TORCH.defaultBlockState().getSounds(level).placeSound().get());
 							return;
 						} else {
 							state = Blocks.WALL_TORCH.getStateForPlacement(context);
 							if (state != null && state.canSurvive(level(), pos)) {
 								level().setBlockAndUpdate(pos, state);
-								playSound(Blocks.TORCH.defaultBlockState().getSoundType().getPlaceSound(), 1, 1);
+								playSound(Blocks.TORCH.defaultBlockState().getSounds(level).placeSound().get());
 								return;
 							}
 						}

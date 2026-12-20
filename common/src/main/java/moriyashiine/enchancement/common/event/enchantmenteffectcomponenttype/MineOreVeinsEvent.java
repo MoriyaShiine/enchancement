@@ -106,7 +106,7 @@ public class MineOreVeinsEvent {
 					ores.forEach(ore -> {
 						BlockState oreState = level.getBlockState(ore);
 						drops.addAll(Block.getDrops(oreState, (ServerLevel) level, ore, level.getBlockEntity(ore), player, stack));
-						oreState.spawnAfterBreak((ServerLevel) level, player.blockPosition(), stack, true);
+						oreState.spawnAfterBreak((ServerLevel) level, player.blockPosition(), stack, true, player);
 						level.destroyBlock(ore, false);
 						level.setBlockAndUpdate(ore, replace);
 					});

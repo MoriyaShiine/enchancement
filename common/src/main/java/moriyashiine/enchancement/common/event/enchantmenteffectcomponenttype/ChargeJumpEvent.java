@@ -42,7 +42,7 @@ public class ChargeJumpEvent {
 				double progress = chargeJump.getChargeProgress();
 				double boost = chargeJump.getBoost();
 				if (progress >= 2 / 18F && entity.level() instanceof ServerLevel level) {
-					SLibUtils.playSound(entity, SoundEvents.SLIME_BLOCK_FALL);
+					SLibUtils.playSound(entity, SoundEvents.SLIME_BLOCK.fallSound());
 					entity.gameEvent(GameEvent.ENTITY_ACTION);
 					level.sendParticles(SLIME_PARTICLE, entity.getX(), entity.getY(), entity.getZ(), 32, 0, 0, 0, 0.15);
 				}

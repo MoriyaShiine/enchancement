@@ -42,7 +42,7 @@ public record SyncHookedMovementDeltaPayload(int entityId, Vec3 delta) implement
 		public void receive(SyncHookedMovementDeltaPayload payload, ClientPlayNetworking.Context context) {
 			Entity entity = context.player().level().getEntity(payload.entityId());
 			if (entity != null) {
-				getEntities(entity).forEach(foundEntity -> foundEntity.setDeltaMovement(payload.delta()));
+				getEntities(entity).forEach(foundEntity -> foundEntity.addDeltaMovement(payload.delta()));
 			}
 		}
 	}

@@ -60,7 +60,7 @@ public class AirMobilityComponent implements CommonTickingComponent {
 	}
 
 	public float getModifier() {
-		return Mth.lerp(Mth.clamp((airTicks - 10) / 10F, 0, 1), 1, 1.5F);
+		return Mth.lerp(Math.clamp((airTicks - 10) / 10F, 0, 1), 1, 1.5F);
 	}
 
 	public void resetTicksInAir() {

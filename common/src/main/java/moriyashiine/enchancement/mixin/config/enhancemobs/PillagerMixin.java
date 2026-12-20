@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(Pillager.class)
 public class PillagerMixin {
-	@ModifyArg(method = "enchantSpawnedWeapon", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/enchantment/EnchantmentHelper;enchantItemFromProvider(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/core/RegistryAccess;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/DifficultyInstance;Lnet/minecraft/util/RandomSource;)V"), index = 2)
+	@ModifyArg(method = "enchantSpawnedWeapon", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/enchantment/EnchantmentHelper;enchantItemFromProvider(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/core/HolderGetter$Provider;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/DifficultyInstance;Lnet/minecraft/util/RandomSource;)V"), index = 2)
 	private ResourceKey<EnchantmentProvider> enchancement$enhanceMobs(ResourceKey<EnchantmentProvider> providerKey) {
 		return EnchancementConfig.enhanceMobs ? VanillaEnchantmentProviders.MOB_SPAWN_EQUIPMENT : providerKey;
 	}

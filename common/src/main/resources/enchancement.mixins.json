@@ -18,7 +18,6 @@
 	"config.disabledisallowedenchantments.internal.MappedRegistryMixin",
 	"config.disabledisallowedenchantments.internal.RegistryMixin",
 	"config.disabledisallowedenchantments.internal.ResourceArgumentMixin",
-	"config.disabledisallowedenchantments.internal.SharedSuggestionProviderMixin",
 	"config.disabledisallowedenchantments.internal.TagLoaderMixin",
 	"config.disabledurability.AnvilMenuMixin",
 	"config.disabledurability.ArmadilloMixin",

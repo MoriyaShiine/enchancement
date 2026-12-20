@@ -162,7 +162,7 @@ public class WallJumpComponent implements AutoSyncedComponent, CommonTickingComp
 		if (obj.canSimulateMovement()) {
 			obj.setDeltaMovement(delta);
 		}
-		obj.playSound(SoundEvents.SLIME_BLOCK_FALL);
+		obj.playSound(SoundEvents.SLIME_BLOCK.fallSound().get());
 		obj.gameEvent(GameEvent.ENTITY_ACTION);
 		slidingPos = null;
 		slidingDelta = null;

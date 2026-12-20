@@ -6,7 +6,6 @@ import moriyashiine.enchancement.common.init.EnchancementEntityComponents;
 import moriyashiine.enchancement.common.init.EnchancementSoundEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FishingHook;
@@ -138,6 +137,6 @@ public abstract class FishingHookMixin extends Projectile {
 	private double clamp(double value) {
 		GrapplingFishingBobberComponent grapplingFishingBobber = EnchancementEntityComponents.GRAPPLING_FISHING_BOBBER.get(this);
 		float cap = grapplingFishingBobber.getStrength() * 4;
-		return Mth.clamp(value, -cap, cap);
+		return Math.clamp(value, -cap, cap);
 	}
 }

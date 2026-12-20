@@ -4,7 +4,6 @@ import moriyashiine.enchancement.common.util.EnchancementUtil;
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.component.UseEffects;
@@ -26,7 +25,7 @@ public interface CappedMultiplyDeltaMovementEvent {
 	static float getJumpStrength(LivingEntity entity, float multiplier) {
 		double jumpRatio = entity.getAttributeValue(Attributes.JUMP_STRENGTH) / entity.getAttributeBaseValue(Attributes.JUMP_STRENGTH);
 		double speedRatio = entity.getAttributeValue(Attributes.MOVEMENT_SPEED) / entity.getAttributeBaseValue(Attributes.MOVEMENT_SPEED);
-		return multiplier * (float) (Mth.clamp(jumpRatio * Math.min(1, speedRatio), 2 / 3F, 1.2F) * Math.min(0.5F, entity.getJumpPower()));
+		return multiplier * (float) (Math.clamp(jumpRatio * Math.min(1, speedRatio), 2 / 3F, 1.2F) * Math.min(0.5F, entity.getJumpPower()));
 	}
 
 	static float getMovementMultiplier(LivingEntity entity, float eventMultiplier, boolean baseMovement) {
@@ -44,7 +43,7 @@ public interface CappedMultiplyDeltaMovementEvent {
 			multiplier *= 1.2F;
 		}
 		double speedRatio = speed / entity.getAttributeBaseValue(Attributes.MOVEMENT_SPEED);
-		return multiplier * (float) (Mth.clamp(speedRatio, 2 / 3F, 1.2F));
+		return multiplier * (float) (Math.clamp(speedRatio, 2 / 3F, 1.2F));
 	}
 
 	static float getMovementMultiplier(LivingEntity entity, float eventMultiplier) {

@@ -6,10 +6,11 @@ import com.mojang.math.Axis;
 import moriyashiine.enchancement.client.renderer.entity.state.BrimstoneEntityRenderState;
 import moriyashiine.enchancement.common.Enchancement;
 import moriyashiine.enchancement.common.world.entity.projectile.arrow.Brimstone;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.ArrowRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -25,14 +26,14 @@ import java.util.function.Function;
 public class BrimstoneRenderer extends ArrowRenderer<Brimstone, BrimstoneEntityRenderState> {
 	private static final Function<Identifier, RenderType> BRIMSTONE_TYPE = Util.memoize(
 			texture -> {
-				RenderSetup state = RenderSetup.builder(RenderPipelines.OPAQUE_PARTICLE)
+				RenderSetup state = RenderSetup.builder(stage -> RenderPipelines.particle(new RenderPipelines.ParticleParameters(ParticleRenderPipelineVariant.OPAQUE, stage)))
 						.withTexture("Sampler0", texture)
 						.useLightmap()
 						.useOverlay()
 						.affectsCrumbling()
 						.setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
 						.createRenderSetup();
-				return RenderType.create("entity_cutout_brimstone", state);
+				return RenderType.create("entity_brimstone", state);
 			}
 	);
 
@@ -55,7 +56,7 @@ public class BrimstoneRenderer extends ArrowRenderer<Brimstone, BrimstoneEntityR
 	@Override
 	public void submit(BrimstoneEntityRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
 		float scale = Mth.lerp(state.damage / 12F, 0.1F, 1);
-		scale *= Mth.lerp(Mth.clamp((state.ticksExisted - (Brimstone.getMaxTicks() - 10F)) / (Brimstone.getMaxTicks() - (Brimstone.getMaxTicks() - 10)), 0, 1), 1, 0);
+		scale *= Mth.lerp(Math.clamp((state.ticksExisted - (Brimstone.getMaxTicks() - 10F)) / (Brimstone.getMaxTicks() - (Brimstone.getMaxTicks() - 10)), 0, 1), 1, 0);
 		float v = (Math.floorMod(state.ticksExisted, 40) + state.ageInTicks) / 4F;
 		float u = v + 4 * -0.5F / scale;
 		poseStack.pushPose();
