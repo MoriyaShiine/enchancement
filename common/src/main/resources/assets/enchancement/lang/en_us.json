@@ -76,7 +76,7 @@
   "enchantment.enchancement.gale": "Gale",
   "enchantment.enchancement.gale.desc": "Allows you to jump more times in the air. Holding [%s] allows you to briefly glide.",
   "enchantment.enchancement.slide": "Slide",
-  "enchantment.enchancement.slide.desc": "Holding [%s] while grounded causes you to slide constantly. Pressing [%s] in the air causes you to slam toward the ground, knocking back mobs and negating fall damage.",
+  "enchantment.enchancement.slide.desc": "Holding [%s] while grounded causes you to slide continuously in your initial movement direction. Pressing [%s] in the air causes you to slam toward the ground, knocking back mobs and negating fall damage.",
   "enchantment.enchancement.buoy": "Buoy",
   "enchantment.enchancement.buoy.desc": "Causes you to walk on fluids, descending via sneaking. Holding jump while submerged or [%s] while wet propels you upward. Prevents floating. Grants a speed boost for some time after leaving water.",
   "enchantment.enchancement.bouncy": "Bouncy",
