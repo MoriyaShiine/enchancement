@@ -24,7 +24,7 @@ Chestplate Enchantments:
 Leggings Enchantments:
 * Dash: Pressing [Left Control] in the air launches you forward.
 * Gale: Allows you to jump more times in the air. Holding [Space] allows you to briefly glide.
-* Slide: Holding [Left Control] while grounded causes you to slide constantly. Pressing [Left Control] in the air causes you to slam toward the ground, knocking back mobs and negating fall damage.
+* Slide: Holding [Left Control] while grounded causes you to slide continuously in your initial movement direction. Pressing [Left Control] in the air causes you to slam toward the ground, knocking back mobs and negating fall damage.
 
 Boots Enchantments:
 * Buoy: Causes you to walk on fluids, descending via sneaking. Holding jump while submerged or [Space] while wet propels you upward. Prevents floating. Grants a speed boost for some time after leaving water.
@@ -34,7 +34,7 @@ Boots Enchantments:
 
 Sword Enchantments:
 * Berserk: Increases damage dealt proportional to missing health.
-* Frostbite: Freezes attacked mobs. When killed, turns them into ice statues that can be moved or shattered, launching ice shards that freeze other mobs.
+* Frigid: Freezes attacked mobs. When killed, turns them into ice statues that can be moved or shattered, launching ice shards that freeze other mobs.
 
 Bow Enchantments:
 * Chaos: Gives arrows a random negative potion effect, or positive if sneaking.
@@ -130,21 +130,22 @@ Everything Enchancement adds is configurable:
   * Fire caused by enchantments does not affect movement.
   * Fire caused by enchantments hits through Fire Resistance at a slower rate.
   * Fire caused by enchantments is slightly redder to indicate the above effects.
+  * Mace enchantments can be applied with less fall distance.
   * Renames Fire Aspect to Molten.
   * Molten applies for less time.
   * Blocks mined by items with Molten are smelted.
   * Items with Molten are usable as Flint and Steel while sneaking.
   * Mining tools can have Molten.
   * Maces cannot have Molten.
-  * Lunge doesn't require hunger to use.
   * Channeling ignites entities with melee attacks.
   * Channeling can be activated without thunder.
   * Channeling chains lightning to nearby entities.
   * Lightning spawned from Channeling will not destroy items or cause fire.
-  * Riptide is weaker.
-  * Mace enchantments can be applied with less fall distance.
-  * Wind Burst allows charging to launch you backward and push mobs away.
   * Luck of the Sea also reduces fishing time.
+  * Lunge doesn't require hunger to use.
+  * Silk Touch is disabled while sneaking.
+  * Riptide is weaker.
+  * Wind Burst allows charging to launch you backward and push mobs away.
 * Rebalance Equipment
   * Enchanted armor has additional damage reduction.
   * Iron armor has slightly more armor, and gains armor toughness.
@@ -184,7 +185,7 @@ Everything Enchancement adds is configurable:
   * Entities can be attacked for a few ticks after they leave your crosshair.
 * Weapon Effect Cooldown Requirement
   * Axes require your weapon cooldown to be near full to disable Shields.
-  * Enchantments such as Molten or Frostbite require your weapon cooldown to be near full to activate.
+  * Enchantments such as Molten or Frigid require your weapon cooldown to be near full to activate.
 * Fix Vanilla Bugs
   * Fixes attribute swapping.
   * Fixes Riptide being slower with Water Movement Efficiency enchantments (such as Amphibious and Depth Strider).
