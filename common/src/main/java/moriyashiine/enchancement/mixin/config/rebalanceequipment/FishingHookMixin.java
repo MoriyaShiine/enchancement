@@ -1,5 +1,6 @@
 package moriyashiine.enchancement.mixin.config.rebalanceequipment;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import moriyashiine.enchancement.client.payload.SyncHookedMovementDeltaPayload;
@@ -16,6 +17,11 @@ import java.util.Set;
 
 @Mixin(FishingHook.class)
 public class FishingHookMixin {
+	@ModifyExpressionValue(method = "pullEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;canSimulateMovement()Z"))
+	private boolean enchancement$rebalanceEquipment(boolean original) {
+		return original || EnchancementConfig.rebalanceEquipment;
+	}
+
 	@WrapOperation(method = "pullEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;addDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V"))
 	private void enchancement$rebalanceEquipment(Entity instance, Vec3 momentum, Operation<Void> original) {
 		if (EnchancementConfig.rebalanceEquipment) {
