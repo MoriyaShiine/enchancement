@@ -1,4 +1,13 @@
 ------------------------------------------------------
+Version 26.4-r1
+------------------------------------------------------
+- update to 26.4
+- rename Frostbite to Frigid
+- Silk Touch is now disabled while sneaking
+- fix fishing hooks not working on vehicles in some cases
+- update Slide's description to account for new vanilla text wrapping
+
+------------------------------------------------------
 Version 26.3-r6
 ------------------------------------------------------
 - add Arabic translation (merges https://github.com/MoriyaShiine/enchancement/pull/329)
